@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickleball Đà Nẵng - Event Toolkit & Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .gradient-text { background: linear-gradient(135deg, #a3e635 0%, #22c55e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bg-glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .tab-btn.active { background-color: #84cc16; color: #0f172a; font-weight: 700; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-area { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-lime-500 flex items-center justify-center text-slate-900 font-extrabold text-xl shadow-lg shadow-lime-500/30">
+                    <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-none">PICKLEBALL NỘI BỘ</h1>
+                    <p class="text-xs text-slate-400">Toolkit & Kịch Bản Tổ Chức Giải Nội Bộ</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap gap-2 bg-slate-800/80 p-1.5 rounded-xl text-sm font-semibold">
+                <button onclick="switchTab('slides')" id="btn-slides" class="tab-btn active px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-presentation-screen"></i> Slide Kịch Bản
+                </button>
+                <button onclick="switchTab('banner')" id="btn-banner" class="tab-btn px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-image"></i> Banner Sân Đấu
+                </button>
+                <button onclick="switchTab('poster')" id="btn-poster" class="tab-btn px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn"></i> Poster Quảng Cáo
+                </button>
+                <button onclick="switchTab('scoreboard')" id="btn-scoreboard" class="tab-btn px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-trophy"></i> Bảng Điểm & Lịch Thi Đấu
+                </button>
+                <button onclick="switchTab('finance')" id="btn-finance" class="tab-btn px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> Tính Chi Phí
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
+
+        <!-- TAB 1: SLIDE KỊCH BẢN KINH DOANH & TỔ CHỨC -->
+        <section id="tab-slides" class="space-y-6">
+            <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-lime-400"></i> Kịch Bản Trình Chiếu Sự Kiện (Slide Deck)
+                    </h2>
+                    <p class="text-slate-400 text-sm">Sử dụng nút bấm bên dưới để chuyển Slide giới thiệu giải đấu cho cả nhóm.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="prevSlide()" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-bold"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span id="slide-indicator" class="px-4 py-2 bg-slate-900 rounded-lg font-mono text-lime-400 font-bold">Slide 1 / 5</span>
+                    <button onclick="nextSlide()" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-bold"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Slide Canvas Viewport -->
+            <div class="bg-slate-900 border-2 border-slate-700 rounded-2xl min-h-[480px] p-8 md:p-12 relative flex flex-col justify-between overflow-hidden shadow-2xl">
+                <!-- Slide Background Accents -->
+                <div class="absolute top-0 right-0 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl -z-0"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -z-0"></div>
+
+                <!-- SLIDE CONTENT PAGES -->
+                <!-- Slide 1 -->
+                <div class="slide-page space-y-6 relative z-10" id="slide-1">
+                    <div class="inline-block px-3 py-1 bg-lime-500/20 text-lime-400 font-bold text-xs uppercase tracking-wider rounded-full border border-lime-500/30">
+                        Giải Đấu Nội Bộ 2026
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-tight">
+                        GIẢI PICKLEBALL <br><span class="gradient-text">"TẬP HẾT SỨC - BIA HẾT NẤC"</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg md:text-xl max-w-2xl">
+                        Sân chơi nâng cao tinh thần thể thao, rèn luyện thể lực và thắt chặt tình đồng đội dành riêng cho anh em nhóm Pickleball Nội Bộ.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-slate-800">
+                        <div class="bg-slate-800/60 p-3 rounded-xl">
+                            <span class="text-xs text-slate-400 block">Địa điểm</span>
+                            <span class="font-bold text-lime-400">Sân TBE / 201 Bế Văn Đàn</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl">
+                            <span class="text-xs text-slate-400 block">Số lượng</span>
+                            <span class="font-bold text-lime-400">12 - 14 VĐV (6-7 Đôi)</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl">
+                            <span class="text-xs text-slate-400 block">Thời gian</span>
+                            <span class="font-bold text-lime-400">13:00 - 16:30 (Thứ 7, 1/8/2026)</span>
+                        </div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl">
+                            <span class="text-xs text-slate-400 block">Tăng 2</span>
+                            <span class="font-bold text-lime-400">Đại Tiệc Beer & Hải Sản</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide-page space-y-6 relative z-10 hidden" id="slide-2">
+                    <div class="inline-block px-3 py-1 bg-lime-500/20 text-lime-400 font-bold text-xs uppercase tracking-wider rounded-full border border-lime-500/30">
+                        Thể Thức Thi Đấu
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">CẠNH TRANH CÔNG BẰNG & TỐI ƯU CƠ HỘI CỌ XÁT</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-lime-400 text-slate-900 font-bold flex items-center justify-center">1</div>
+                                <h3 class="font-bold text-lg text-white">Vòng Bảng Round-Robin</h3>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                <p>Phân loại trình dưới 2.6 và 2.6 trở lên.</p>
+                                <p>Trình dưới 2.6 được chấp 04/11 trái.</p>
+                                <p>Bốc thăm ghép đôi ngẫu nhiên.</p> 
+                                <p>Tất cả các đội thi đấu vòng tròn 1 lượt.</p>
+                                <p>Mỗi trận đánh 1 set **11 điểm** (chạm 11 trước là thắng để giữ tiến độ thời gian).</p>
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-lime-400 text-slate-900 font-bold flex items-center justify-center">2</div>
+                                <h3 class="font-bold text-lg text-white">Vòng Chung Kết Tranh Cúp</h3>
+                            </div>
+                            <ul class="text-slate-300 text-sm space-y-2">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i> **Chung Kết:** Đội Top 1 vs Đội Top 2 (Tranh Nhất - Nhì)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-award text-slate-400"></i> **Tranh Hạng 3:** Đội Top 3 vs Đội Top 4</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide-page space-y-6 relative z-10 hidden" id="slide-3">
+                    <div class="inline-block px-3 py-1 bg-lime-500/20 text-lime-400 font-bold text-xs uppercase tracking-wider rounded-full border border-lime-500/30">
+                        Lịch Trình Chi Tiết (Timeline)
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-white">CHƯƠNG TRÌNH CHI TIẾT SỰ KIỆN</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <span class="font-mono text-lime-400 font-bold w-28">13:00 - 13:15</span>
+                            <div>
+                                <span class="font-bold text-white block">Check-in & Khởi Động</span>
+                                <span class="text-xs text-slate-400">Tập trung, điểm danh, bốc thăm mã số cặp đôi, chụp ảnh lưu niệm cùng Banner.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <span class="font-mono text-lime-400 font-bold w-28">13:15 - 15:30</span>
+                            <div>
+                                <span class="font-bold text-white block">Thi Đấu Vòng Bảng (2 Sân Song Song)</span>
+                                <span class="text-xs text-slate-400">Các lượt trận diễn ra liên tục. Cập nhật kết quả lên bảng tính điểm tự động.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <span class="font-mono text-lime-400 font-bold w-28">15:30 - 16:15</span>
+                            <div>
+                                <span class="font-bold text-white block">Trận Chung Kết & Tranh Hạng Ba</span>
+                                <span class="text-xs text-slate-400">Trận đọ sức đỉnh cao chọn ra cặp đôi vô địch giải đấu.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <span class="font-mono text-lime-400 font-bold w-28">16:15 - 16:30</span>
+                            <div>
+                                <span class="font-bold text-white block">Trao Giải & Chụp Ảnh Tổng Kết</span>
+                                <span class="text-xs text-slate-400">Trao huy chương Nhất - Nhì - Ba và các giải phụ hài hước.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-lime-500/10 p-3 rounded-lg border border-lime-500/30">
+                            <span class="font-mono text-lime-400 font-bold w-28">16:30 - Tàn tiệc</span>
+                            <div>
+                                <span class="font-bold text-lime-300 block">Tiệc Bia Giao Lưu & Ăn Uống (After-Party)</span>
+                                <span class="text-xs text-slate-300">Di chuyển sang quán nhậu hải sản / bia hơi ven biển, "giao lưu chuyên sâu".</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="slide-page space-y-6 relative z-10 hidden" id="slide-4">
+                    <div class="inline-block px-3 py-1 bg-lime-500/20 text-lime-400 font-bold text-xs uppercase tracking-wider rounded-full border border-lime-500/30">
+                        Cơ Cấu Giải Thưởng
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-white">DANH HIỆU & GIẢI THƯỞNG RỰC RỠ</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-gradient-to-b from-amber-500/20 to-slate-800 p-4 rounded-xl border border-amber-500/30 text-center space-y-2">
+                            <div class="text-3xl text-amber-400"><i class="fa-solid fa-trophy"></i></div>
+                            <h3 class="font-bold text-white">GIẢI NHẤT</h3>
+                            <p class="text-xs text-slate-300">Cúp Vô Địch + Huy Chương Vàng + Phần quà (Nhà tài trợ)</p>
+                        </div>
+                        <div class="bg-gradient-to-b from-slate-400/20 to-slate-800 p-4 rounded-xl border border-slate-400/30 text-center space-y-2">
+                            <div class="text-3xl text-slate-300"><i class="fa-solid fa-medal"></i></div>
+                            <h3 class="font-bold text-white">GIẢI NHÌ</h3>
+                            <p class="text-xs text-slate-300">Huy Chương Bạc + Phần quà (Nhà tài trợ)</p>
+                        </div>
+                        <div class="bg-gradient-to-b from-amber-700/20 to-slate-800 p-4 rounded-xl border border-amber-700/30 text-center space-y-2">
+                            <div class="text-3xl text-amber-600"><i class="fa-solid fa-award"></i></div>
+                            <h3 class="font-bold text-white">GIẢI BA</h3>
+                            <p class="text-xs text-slate-300">Huy Chương Đồng + Phần quà (Nhà tài trợ)</p>
+                        </div>
+                        <div class="bg-gradient-to-b from-lime-500/20 to-slate-800 p-4 rounded-xl border border-lime-500/30 text-center space-y-2">
+                            <div class="text-3xl text-lime-400"><i class="fa-solid fa-face-laugh-squint"></i></div>
+                            <h3 class="font-bold text-white">GIẢI PHỤ HÀI HƯỚC: Vua Đập Hỏng / Vua Lỡ Tay / Vua Nâng Ly Tăng 2</h3>
+                            <p class="text-xs text-slate-300">Tràn pháo tay giòn giã</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="slide-page space-y-6 relative z-10 hidden" id="slide-5">
+                    <div class="inline-block px-3 py-1 bg-lime-500/20 text-lime-400 font-bold text-xs uppercase tracking-wider rounded-full border border-lime-500/30">
+                        Cam Kết & Đăng Ký
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-white">THỂ LỆ PHÍ & ĐĂNG KÝ THAM GIA</h2>
+                    <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700 space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+                            <span class="text-slate-300">Tạm thu lệ phí trước (Thuê sân + Nước + Bóng + Băng rôn + Cúp + Cọc nhậu):</span>
+                            <span class="text-2xl font-extrabold text-lime-400">300.000 VNĐ / người</span>
+                        </div>
+                        <div class="text-sm text-slate-400 space-y-2">
+                            <p>✅ **Nguyên tắc tài chính:** "Minh bạch - Rõ ràng - Thừa xung quỹ Group Pickleball, thiếu campchia".</p>
+                            <p>✅ **Hạn chót đóng phí:** Trước 24h ngày thứ 5 (30/7/2026) để chốt danh sách đặt sân và chuẩn bị huy chương.</p>
+                        </div>
+                    </div>
+                    <div class="text-center pt-4">
+                        <p class="text-xl font-bold text-lime-400 uppercase tracking-widest animate-pulse"> <a href="https://zalo.me/g/e2zngqprkbzwipltcwem">🔥ANH EM CHỐT KÈO NGAY TRÊN GROUP ZALO! 🔥</a></p>
+                    </div>
+                </div>
+
+                <!-- Slide Footer Info -->
+                <div class="flex justify-between items-center text-xs text-slate-500 border-t border-slate-800 pt-4 relative z-10">
+                    <span>Pickleball Nội Bộ</span>
+                    <span>Tận hưởng niềm vui - Đội nhóm gắn kết</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MẪU BANNER SÂN ĐẤU -->
+        <section id="tab-banner" class="space-y-6 hidden">
+            <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-image text-lime-400"></i> Thiết Kế Banner Sân Thi Đấu (Khung Ngang 3m x 1m)
+                    </h2>
+                    <p class="text-slate-400 text-sm">Banner treo ở lưới/tường sân Pickleball để chụp ảnh check-in và trao giải.</p>
+                </div>
+                <button onclick="window.print()" class="bg-lime-500 text-slate-900 font-bold px-4 py-2 rounded-lg hover:bg-lime-400">
+                    <i class="fa-solid fa-print"></i> In Banner
+                </button>
+            </div>
+
+            <!-- Banner Design Visual Component -->
+            <div class="w-full aspect-[3/1] bg-slate-950 border-4 border-lime-500 rounded-xl relative overflow-hidden flex flex-col justify-between p-6 md:p-10 shadow-2xl print-area">
+                <!-- Background Geometric Graphics -->
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-lime-500/20 rounded-full blur-2xl"></div>
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-emerald-500/20 rounded-full blur-2xl"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(#84cc16_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+
+                <!-- Banner Header -->
+                <div class="flex justify-between items-center relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-lime-400 text-slate-900 rounded-xl font-extrabold text-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                        </div>
+                        <span class="text-lg md:text-2xl font-black uppercase tracking-wider text-lime-400">PICKLEBALL NỘI BỘ</span>
+                    </div>
+                    <div class="bg-slate-900/80 px-4 py-1.5 rounded-full border border-lime-500/40 font-bold text-xs md:text-sm text-slate-200">
+                        📍 Đà Nẵng | 2026
+                    </div>
+                </div>
+
+                <!-- Banner Center Main Title -->
+                <div class="text-center relative z-10 my-auto">
+                    <h1 class="text-2xl md:text-5xl font-black uppercase tracking-tight text-white drop-shadow-md">
+                        GIẢI PICKLEBALL NỘI BỘ MỞ RỘNG
+                    </h1>
+                    <div class="mt-2 text-xl md:text-4xl font-extrabold text-lime-400 tracking-wide uppercase italic">
+                        "TẬP HẾT SỨC - BIA HẾT NẤC"
+                    </div>
+                </div>
+
+                <!-- Banner Footer Details -->
+                <div class="flex justify-between items-end border-t border-slate-800/80 pt-3 relative z-10 text-xs md:text-sm">
+                    <div class="text-slate-300 font-semibold">
+                        <i class="fa-solid fa-trophy text-amber-400 mr-1"></i> Thi Đấu Đôi Vòng Tròn - Chung Kết Tranh Cúp
+                    </div>
+                    <div class="text-slate-400">
+                        <i class="fa-solid fa-beer-mug-empty text-amber-400 mr-1"></i> Tiệc Giao Lưu Ngay Sau Giải
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: POSTER QUẢNG CÁO GỬI ZALO -->
+        <section id="tab-poster" class="space-y-6 hidden">
+            <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-lime-400"></i> Poster Quảng Cáo / Thư Mời Group Zalo
+                    </h2>
+                    <p class="text-slate-400 text-sm">Dùng để chụp hình hoặc gửi vào nhóm chat Zalo kích nổ tinh thần anh em.</p>
+                </div>
+            </div>
+
+            <!-- Poster Vertical Layout (Mobile Phone Screen Optimized) -->
+            <div class="max-w-md mx-auto bg-slate-900 border-2 border-lime-500 rounded-3xl p-6 relative overflow-hidden shadow-2xl space-y-5">
+                <div class="text-center space-y-2">
+                    <span class="bg-lime-500/20 text-lime-400 text-xs font-extrabold uppercase px-3 py-1 rounded-full border border-lime-500/30">
+                        THÔNG BÁO CHÍNH THỨC
+                    </span>
+                    <h2 class="text-2xl font-black text-white uppercase tracking-tight">
+                        🔥 GIẢI PICKLEBALL <br><span class="text-lime-400">ANH EM NỘI BỘ</span> 🔥
+                    </h2>
+                    <p class="text-slate-400 text-xs italic">"Đập hay - Nhậu hăng - Gắn kết là chính!"</p>
+                </div>
+
+                <!-- Poster Body Card -->
+                <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3 text-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">Thời gian</span>
+                            <span class="font-bold text-white">13:00 - Chủ Nhật (Tuần này 1/8/2026)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">Địa điểm sân</span>
+                            <span class="font-bold text-white">Sân Pickleball 201 Bế Văn Đàn, Đà Nẵng</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-lime-500/20 text-lime-400 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-beer-mug-empty"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">Tăng 2 (After-party)</span>
+                            <span class="font-bold text-white">Dự kiến: Quán Bia & Hải Sản - Hiền Vương, Nguyễn Tất Thành</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration & Fee Details -->
+                <div class="bg-lime-500/10 p-4 rounded-2xl border border-lime-500/30 text-center space-y-2">
+                    <span class="text-xs text-slate-300 block font-semibold">LỆ PHÍ THAM GIA TẠM THU</span>
+                    <div class="text-2xl font-black text-lime-400">300.000 VNĐ / Người</div>
+                    <p class="text-[11px] text-slate-400">(Bao gồm: Sân 4.5h + Bóng + Nước + Cúp/Huy chương + Tiền cọc bàn nhậu Tăng 2 + Thiếu share đều thu sau (nếu có))</p>
+                </div>
+
+                <!-- Call to action -->
+                <div class="text-center space-y-2">
+                    <div class="bg-lime-500 text-slate-900 font-extrabold py-3 rounded-xl shadow-lg shadow-lime-500/20 uppercase text-sm cursor-pointer hover:bg-lime-400">
+                       <a href="https://zalo.me/g/e2zngqprkbzwipltcwem"> ⚡ ĐĂNG KÝ NGAY TRONG GROUP ZALO ⚡</a>
+                    </div>
+                    <p class="text-[10px] text-slate-500">Chốt danh sách trước 24h thứ 5 (30/7/2026) để xếp lịch thi đấu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: BẢNG TÍNH ĐIỂM THI ĐẤU ROUND-ROBIN -->
+        <section id="tab-scoreboard" class="space-y-6 hidden">
+            <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-lime-400"></i> Quản Lý Thi Đấu Vòng Tròn (Round-Robin Scoreboard)
+                    </h2>
+                    <p class="text-slate-400 text-sm">Nhập tên các đội, cập nhật tỉ số các trận để tự động tính xếp hạng Nhất, Nhì, Ba.</p>
+                </div>
+                <button onclick="calculateRankings()" class="bg-lime-500 text-slate-900 font-bold px-4 py-2 rounded-lg hover:bg-lime-400">
+                    <i class="fa-solid fa-arrows-rotate"></i> Cập Nhật Bảng Xếp Hạng
+                </button>
+            </div>
+
+            <!-- Team Names Entry -->
+            <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-4">
+                <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-users text-lime-400"></i> Danh Sách 6 Cặp Đôi Thi Đấu
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-6 gap-3" id="team-inputs">
+                    <div>
+                        <label class="text-xs text-slate-400">Đội A</label>
+                        <input type="text" id="team-0" value="VDV 1 + VDV 2" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội B</label>
+                        <input type="text" id="team-1" value="VDV 3 + VDV 4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội C</label>
+                        <input type="text" id="team-2" value="VDV 5 + VDV 6" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội D</label>
+                        <input type="text" id="team-3" value="VDV 7 + VDV 8" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội E</label>
+                        <input type="text" id="team-4" value="VDV 9 + VDV 10" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội F</label>
+                        <input type="text" id="team-5" value="VDV 11 + VDV 12" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400">Đội G</label>
+                        <input type="text" id="team-6" value="VDV 13 + VDV 14" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:border-lime-400 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matches Score Grid & Standings -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Match Score Inputs (2/3 width) -->
+                <div class="md:col-span-2 bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-4">
+                    <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-lime-400"></i> Lịch Thi Đấu & Kết Quả Trận
+                    </h3>
+                    <div class="space-y-2 max-h-[360px] overflow-y-auto pr-2" id="matches-list">
+                        <!-- Dynamic Match Items inserted by JS -->
+                    </div>
+                </div>
+
+                <!-- Live Ranking Table (1/3 width) -->
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-4">
+                    <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-ranking-star text-amber-400"></i> Bảng Xếp Hạng Vòng Bảng
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-900 text-slate-400 uppercase">
+                                <tr>
+                                    <th class="p-2">Hạng</th>
+                                    <th class="p-2">Đội</th>
+                                    <th class="p-2 text-center">Thắng</th>
+                                    <th class="p-2 text-center">Thua</th>
+                                    <th class="p-2 text-center">Hiệu Số</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rankings-table" class="divide-y divide-slate-700/50">
+                                <!-- Dynamic Leaderboard Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: BẢNG TÍNH CHI PHÍ VÀ SHARE TIỀN -->
+        <section id="tab-finance" class="space-y-6 hidden">
+            <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-lime-400"></i> Bảng Quyết Toán & Share Chi Phí
+                    </h2>
+                    <p class="text-slate-400 text-sm">Tính toán chính xác tổng chi phí thực tế và số tiền từng người cần thanh toán thêm/nhận lại.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Input Expense Items -->
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-4">
+                    <h3 class="font-bold text-white text-sm">1. Các Khoản Chi Thực Tế (VNĐ)</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-xs text-slate-400">Tiền thuê 2 sân (4.5 tiếng):</label>
+                            <input type="number" id="cost-court" value="800000" oninput="calculateFinance()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400">Tiền bóng thi đấu & Nước uống tại sân:</label>
+                            <input type="number" id="cost-balls" value="300000" oninput="calculateFinance()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400">Tiền Huy chương / Cúp / In Băng Rôn:</label>
+                            <input type="number" id="cost-awards" value="700000" oninput="calculateFinance()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400">Tiền Bill Tiệc Nhậu Tăng 2 (Beer & Hải sản):</label>
+                            <input type="number" id="cost-beer" value="2800000" oninput="calculateFinance()" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary & Share Output -->
+                <div class="bg-slate-800/80 p-5 rounded-xl border border-slate-700 space-y-4">
+                    <h3 class="font-bold text-white text-sm">2. Bảng Tổng Kết Quyết Toán</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Số lượng người tham gia:</span>
+                            <input type="number" id="player-count" value="14" oninput="calculateFinance()" class="w-20 bg-slate-900 border border-slate-700 rounded p-1 text-right text-white font-bold">
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Đã tạm thu trước:</span>
+                            <span class="font-bold text-slate-200" id="deposit-per-person-display">300.000 VNĐ / người</span>
+                        </div>
+                        <hr class="border-slate-700">
+                        <div class="flex justify-between text-base">
+                            <span class="font-bold text-white">TỔNG CHI PHÍ THỰC TẾ:</span>
+                            <span class="font-bold text-lime-400" id="total-cost-display">4.600.000 VNĐ</span>
+                        </div>
+                        <div class="flex justify-between text-base">
+                            <span class="font-bold text-white">TỔNG ĐÃ THU TRƯỚC:</span>
+                            <span class="font-bold text-sky-400" id="total-deposit-display">4.200.000 VNĐ</span>
+                        </div>
+                        <div class="p-4 rounded-xl border bg-amber-500/10 border-amber-500/30 text-center space-y-1">
+                            <span class="text-xs text-slate-300 block">KẾT QUẢ SHARE TIỀN THÊM</span>
+                            <div class="text-2xl font-black text-amber-400" id="share-result">Mỗi người đóng thêm: 33.333 VNĐ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Tab Navigation Switcher
+        function switchTab(tabId) {
+            document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('active');
+        }
+
+        // Slide Deck Controller
+        let currentSlide = 1;
+        const totalSlides = 5;
+
+        function updateSlide() {
+            for (let i = 1; i <= totalSlides; i++) {
+                document.getElementById(`slide-${i}`).classList.add('hidden');
+            }
+            document.getElementById(`slide-${currentSlide}`).classList.remove('hidden');
+            document.getElementById('slide-indicator').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Round Robin Match Generator & Leaderboard
+        const matchesData = [
+            { id: 1, teamA: 0, teamB: 1, scoreA: 11, scoreB: 8 },
+            { id: 2, teamA: 2, teamB: 3, scoreA: 9, scoreB: 11 },
+            { id: 3, teamA: 4, teamB: 5, scoreA: 11, scoreB: 5 },
+            { id: 4, teamA: 0, teamB: 2, scoreA: 11, scoreB: 7 },
+            { id: 5, teamA: 1, teamB: 4, scoreA: 6, scoreB: 11 },
+            { id: 6, teamA: 3, teamB: 5, scoreA: 11, scoreB: 9 },
+            { id: 7, teamA: 0, teamB: 3, scoreA: 11, scoreB: 10 },
+            { id: 8, teamA: 1, teamB: 5, scoreA: 11, scoreB: 8 },
+            { id: 9, teamA: 2, teamB: 4, scoreA: 8, scoreB: 11 }
+        ];
+
+        function renderMatches() {
+            const container = document.getElementById('matches-list');
+            container.innerHTML = '';
+
+            matchesData.forEach((m, idx) => {
+                const nameA = document.getElementById(`team-${m.teamA}`).value || `Đội ${m.teamA + 1}`;
+                const nameB = document.getElementById(`team-${m.teamB}`).value || `Đội ${m.teamB + 1}`;
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between bg-slate-900 p-2.5 rounded-lg text-xs border border-slate-700/60';
+                div.innerHTML = `
+                    <span class="font-bold text-slate-400 w-12">Trận ${idx + 1}</span>
+                    <span class="font-semibold text-white text-right w-28 truncate">${nameA}</span>
+                    <div class="flex items-center gap-1 mx-2">
+                        <input type="number" value="${m.scoreA}" onchange="updateMatchScore(${idx}, 'A', this.value)" class="w-10 bg-slate-800 border border-slate-600 rounded text-center text-lime-400 font-bold p-1">
+                        <span class="text-slate-500">-</span>
+                        <input type="number" value="${m.scoreB}" onchange="updateMatchScore(${idx}, 'B', this.value)" class="w-10 bg-slate-800 border border-slate-600 rounded text-center text-lime-400 font-bold p-1">
+                    </div>
+                    <span class="font-semibold text-white text-left w-28 truncate">${nameB}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateMatchScore(matchIndex, teamKey, value) {
+            const val = parseInt(value) || 0;
+            if (teamKey === 'A') matchesData[matchIndex].scoreA = val;
+            if (teamKey === 'B') matchesData[matchIndex].scoreB = val;
+            calculateRankings();
+        }
+
+        function calculateRankings() {
+            const teams = [];
+            for (let i = 0; i < 6; i++) {
+                const name = document.getElementById(`team-${i}`).value || `Đội ${i + 1}`;
+                teams.push({ id: i, name: name, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0, diff: 0 });
+            }
+
+            matchesData.forEach(m => {
+                const teamA = teams[m.teamA];
+                const teamB = teams[m.teamB];
+
+                teamA.pointsFor += m.scoreA;
+                teamA.pointsAgainst += m.scoreB;
+                teamB.pointsFor += m.scoreB;
+                teamB.pointsAgainst += m.scoreA;
+
+                if (m.scoreA > m.scoreB) {
+                    teamA.wins += 1;
+                    teamB.losses += 1;
+                } else if (m.scoreB > m.scoreA) {
+                    teamB.wins += 1;
+                    teamA.losses += 1;
+                }
+            });
+
+            teams.forEach(t => t.diff = t.pointsFor - t.pointsAgainst);
+
+            // Sort by Wins desc, then Score Difference desc
+            teams.sort((a, b) => b.wins - a.wins || b.diff - a.diff);
+
+            const tableBody = document.getElementById('rankings-table');
+            tableBody.innerHTML = '';
+
+            teams.forEach((t, index) => {
+                let medal = index + 1;
+                if (index === 0) medal = '🥇 1';
+                else if (index === 1) medal = '🥈 2';
+                else if (index === 2) medal = '🥉 3';
+
+                const tr = document.createElement('tr');
+                tr.className = index < 3 ? 'bg-lime-500/10 font-semibold' : '';
+                tr.innerHTML = `
+                    <td class="p-2 font-bold">${medal}</td>
+                    <td class="p-2 text-white truncate max-w-[100px]">${t.name}</td>
+                    <td class="p-2 text-center text-emerald-400 font-bold">${t.wins}</td>
+                    <td class="p-2 text-center text-rose-400">${t.losses}</td>
+                    <td class="p-2 text-center font-mono ${t.diff >= 0 ? 'text-lime-400' : 'text-rose-400'}">${t.diff > 0 ? '+' + t.diff : t.diff}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Finance Budget Calculator
+        function calculateFinance() {
+            const court = parseFloat(document.getElementById('cost-court').value) || 0;
+            const balls = parseFloat(document.getElementById('cost-balls').value) || 0;
+            const awards = parseFloat(document.getElementById('cost-awards').value) || 0;
+            const beer = parseFloat(document.getElementById('cost-beer').value) || 0;
+            const count = parseInt(document.getElementById('player-count').value) || 12;
+
+            const depositPerPerson = 300000;
+            const totalCost = court + balls + awards + beer;
+            const totalDeposit = depositPerPerson * count;
+            const difference = totalCost - totalDeposit;
+
+            document.getElementById('total-cost-display').innerText = totalCost.toLocaleString('vi-VN') + ' VNĐ';
+            document.getElementById('total-deposit-display').innerText = totalDeposit.toLocaleString('vi-VN') + ' VNĐ';
+
+            const shareBox = document.getElementById('share-result');
+            if (difference > 0) {
+                const perPersonAdd = Math.ceil((difference / count) / 1000) * 1000;
+                shareBox.innerText = `Mỗi người đóng thêm: ${perPersonAdd.toLocaleString('vi-VN')} VNĐ`;
+                shareBox.className = "text-2xl font-black text-amber-400";
+            } else if (difference < 0) {
+                const refund = Math.floor((Math.abs(difference) / count) / 1000) * 1000;
+                shareBox.innerText = `Dư quỹ! Trả lại mỗi người: ${refund.toLocaleString('vi-VN')} VNĐ`;
+                shareBox.className = "text-2xl font-black text-emerald-400";
+            } else {
+                shareBox.innerText = `Hoàn hảo! Vừa đủ ngân sách thu trước.`;
+                shareBox.className = "text-2xl font-black text-sky-400";
+            }
+        }
+
+        // Initial setup on load
+        window.onload = function() {
+            renderMatches();
+            calculateRankings();
+            calculateFinance();
+        };
+    </script>
+</body>
+</html>
